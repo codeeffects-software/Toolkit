@@ -4,6 +4,8 @@
 
 The `CodeEffects.Toolkit.dll` .NET Standard 2.0 assembly declares types that can be useful when implementing the Code Effects rules editor in web projects.
 
+**NuGet Package:** [nuget.org/packages/CodeEffects.Toolkit](https://www.nuget.org/packages/CodeEffects.Toolkit)
+
 ---
 
 ## What's New in Version 1.0.1
