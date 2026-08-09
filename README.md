@@ -16,7 +16,11 @@ This is the initial public release of the Code Effects Toolkit.
 
 ## Usage
 
-This open-source library provides functionality that can simplify the implementation of the rule editor in web applications.
+This open-source library provides functionality that can take any .NET class or an instance of that class and generate the HTML for a web form that represents it, complete with `<input>` and `<select>` controls for each public field or property declared in the class, including corresponding `<label>` tags.
+
+Among other use cases, this can simplify the implementation of the rule editor in web applications.
+
+See the following How To article for an example of using this library: [How to Validate Complex Web Forms Using a Business Rules Engine](https://codeeffects.com/how-to/validate-web-forms-with-business-rules-engine)
 
 ## CodeEffects.Toolkit.FormSettings Class
 
@@ -82,21 +86,21 @@ This class provides functionality for generating and manipulating the plain HTML
 
 	`System.String` — The complete HTML markup of the generated form populated with values.
 
-	**Remarks**
+## Remarks
 
-	- The generated HTML is not wrapped in a `<form/>` element. It consists only of `<label/>`/control pairs. Wrap the generated markup in a `<form/>` element if required.
-	- All GenerateForm overloads inspect the source type for [Code Effects attributes](https://codeeffects.com/decision-automation/rule-common-attributes-namespace). When present, those attributes take precedence over the corresponding `FormSettings` values as follows:
-		- If the `type` is decorated with [`SourceAttribute`](https://codeeffects.com/decision-automation/rule-common-attributes-source) and its `MaxTypeNestingLevel` property is set, that value is used instead of `FormSettings.DefaultNestingDepth`.
-		- If a property is decorated with [`ParentAttribute`](https://codeeffects.com/decision-automation/rule-common-attributes-parent) and its `DisplayName` property is set, that value is used as the label text. Otherwise, the property's declared name is used. If `ParentAttribute.DisplayName` is set, `FieldAttribute.DisplayName` is ignored.
-		- If a property is decorated with [`FieldAttribute`](https://codeeffects.com/decision-automation/rule-common-attributes-field) and no `ParentAttribute.DisplayName` is specified, `FieldAttribute.DisplayName` is used as the label text when set. Otherwise, the property's declared name is used.
-		- Numeric properties generate `<input/>` controls with `type="number"`. If `FieldAttribute.Min` and/or `FieldAttribute.Max` are set, their values are used as the control's `min` and `max` attributes.
-		- `String` properties use `FieldAttribute.Max`, when specified, as the control's `maxlength` attribute.
-		- `DateTime` properties generate `<input/>` controls with `type="date"`.
-		- `TimeSpan` properties generate `<input/>` controls with `type="time"`.
-		- `bool` properties generate `<input/>` controls with `type="checkbox"`.
-		- Properties whose values are `null` generate controls with an empty `value` attribute. If your application distinguishes between `null` and an empty string, convert empty string values back to `null` before processing or submitting the form.
-		- Text controls (`type="text"`) are generated with `autocomplete="on"`.
-		- `Enum` types are rendered as `<select/>` controls. Unless decorated with the [`ExcludeFromEvaluation`](https://codeeffects.com/decision-automation/rule-common-attributes-excludefromevaluation) attribute, each enum member is added as an `<option/>` element. The value of each `<option/>` is the underlying integer value of the enum member. The displayed text is taken from [`EnumItem.DisplayName`](https://codeeffects.com/decision-automation/rule-common-attributes-enumitem), when specified; otherwise, the enum member's name is used.
+- The generated HTML is not wrapped in a `<form/>` element. It consists only of `<label/>`/control pairs. Wrap the generated markup in a `<form/>` element if required.
+- All GenerateForm overloads inspect the source type for [Code Effects attributes](https://codeeffects.com/decision-automation/rule-common-attributes-namespace). When present, those attributes take precedence over the corresponding `FormSettings` values as follows:
+	- If the `type` is decorated with [`SourceAttribute`](https://codeeffects.com/decision-automation/rule-common-attributes-source) and its `MaxTypeNestingLevel` property is set, that value is used instead of `FormSettings.DefaultNestingDepth`.
+	- If a property is decorated with [`ParentAttribute`](https://codeeffects.com/decision-automation/rule-common-attributes-parent) and its `DisplayName` property is set, that value is used as the label text. Otherwise, the property's declared name is used. If `ParentAttribute.DisplayName` is set, `FieldAttribute.DisplayName` is ignored.
+	- If a property is decorated with [`FieldAttribute`](https://codeeffects.com/decision-automation/rule-common-attributes-field) and no `ParentAttribute.DisplayName` is specified, `FieldAttribute.DisplayName` is used as the label text when set. Otherwise, the property's declared name is used.
+	- Numeric properties generate `<input/>` controls with `type="number"`. If `FieldAttribute.Min` and/or `FieldAttribute.Max` are set, their values are used as the control's `min` and `max` attributes.
+	- `String` properties use `FieldAttribute.Max`, when specified, as the control's `maxlength` attribute.
+	- `DateTime` properties generate `<input/>` controls with `type="date"`.
+	- `TimeSpan` properties generate `<input/>` controls with `type="time"`.
+	- `bool` properties generate `<input/>` controls with `type="checkbox"`.
+	- Properties whose values are `null` generate controls with an empty `value` attribute. If your application distinguishes between `null` and an empty string, convert empty string values back to `null` before processing or submitting the form.
+	- Text controls (`type="text"`) are generated with `autocomplete="on"`.
+	- `Enum` types are rendered as `<select/>` controls. Unless decorated with the [`ExcludeFromEvaluation`](https://codeeffects.com/decision-automation/rule-common-attributes-excludefromevaluation) attribute, each enum member is added as an `<option/>` element. The value of each `<option/>` is the underlying integer value of the enum member. The displayed text is taken from [`EnumItem.DisplayName`](https://codeeffects.com/decision-automation/rule-common-attributes-enumitem), when specified; otherwise, the enum member's name is used.
 
 ---
 
